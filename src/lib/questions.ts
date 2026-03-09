@@ -9,103 +9,137 @@ export interface Question {
   placeholder?: string;
   options?: string[];
   optional?: boolean;
+  hasOtherInput?: boolean; // 若選項中含「其他」，選擇後顯示補充文字框
 }
 
 export interface FormData {
   q1: string;
   q2: string;
-  q3: string[];
-  q4: string[];
-  q5: string[];
+  q3: string;
+  q4: string;
+  q5: string;
   q6: string;
+  q6_other: string; // 產業領域「其他」補充欄
   q7: string;
   q8: string;
+  q9: string[];
+  q10: string;
+  q11: string[];
+  q12: string;
 }
 
 export const QUESTIONS: Question[] = [
   {
     id: "q1",
     step: 0,
-    sectionLabel: "一、 組織背景與核心職能",
-    question: "您的稱呼",
-    type: "text",
-    placeholder: "請輸入您的稱呼",
-  },
-  {
-    id: "q2",
-    step: 1,
+    sectionLabel: "第一部分：基本資訊",
     question: "組織 / 企業名稱",
     type: "text",
     placeholder: "請輸入組織或企業名稱",
   },
   {
+    id: "q2",
+    step: 1,
+    question: "官方網站或社群平台連結",
+    type: "text",
+    placeholder: "請輸入連結",
+  },
+  {
     id: "q3",
     step: 2,
-    question: "您目前專注的領域（可複選）",
-    type: "checkbox",
-    options: [
-      "品牌策略與行銷通訊",
-      "人力資源與雇主品牌建立",
-      "ESG / CSR 永續發展事務",
-      "產品研發與使用者經驗 (UX)",
-      "數位轉型與技術應用",
-      "其他",
-    ],
+    question: "聯絡人姓名與職稱",
+    type: "text",
+    placeholder: "請輸入您的姓名與職稱",
   },
   {
     id: "q4",
     step: 3,
-    sectionLabel: "二、 策略性痛點掃描",
-    question: "哪些環節最耗費您的團隊心力？（可複選）",
-    type: "checkbox",
-    options: [
-      "文化隔閡：品牌語境與年輕世代產生斷層，難以轉譯核心價值。",
-      "最後一哩路的資料缺口：需要分散且具備在地性的田野調查或基礎數據收集。",
-      "永續行動的落地化：有 ESG 目標，但缺乏具備社會影響力且能讓大眾有感的專案。",
-      "雇主品牌的前置建立：希望提早與具備 AI 協作能力的潛力人才建立連結。",
-      "創意的去中心化：需要更多元、非傳統代理商思維的創意觸角。",
-      "其他",
-    ],
+    question: "聯絡電子信箱",
+    type: "email",
+    placeholder: "name@company.com",
   },
   {
     id: "q5",
     step: 4,
-    sectionLabel: "三、 Groundi 協作場景發想",
-    question: "哪種協作模式能產生最大價值？（可複選）",
-    type: "checkbox",
-    options: [
-      "【文化轉譯與策展】：學生將品牌故事轉譯為雙語敘事、在地指南或社群文化內容。",
-      "【分散式田野研究】：利用 Groundi 學生網絡進行特定議題的問卷收集或在地現象觀察。",
-      "【社會價值驗證】：學生針對 CSR 專案進行服務驗證，產出具溫度的反思報告。",
-      "【產品邏輯壓力測試】：數位原住民對新系統進行封測，提出介面與溝通邏輯的診斷。",
-      "【自定義專案】：目前有特定計畫，希望與 Groundi 顧問討論如何拆解為學生任務。",
-    ],
+    question: "組織性質（單選）",
+    type: "radio",
+    options: ["營利事業", "社會企業", "非營利組織"],
   },
   {
     id: "q6",
     step: 5,
-    sectionLabel: "四、 合作共創意向",
-    question: "您是否有興趣了解或參與 Pilot Program？",
+    question: "產業領域（單選 / 勾選最符合的一項）",
     type: "radio",
+    hasOtherInput: true,
     options: [
-      "非常有興趣，請將我們列為優先聯繫名單！",
-      "有興趣了解，希望能收到更多案例與運作細節。",
-      "目前沒有迫切需求，但希望訂閱後續成果分享。",
+      "教育文化： 補教、出版、數位學習、藝文展演",
+      "電子科技： 軟硬體開發、通訊、半導體、電商平台",
+      "環境能源： 綠能、資源回收、永續科技、ESG 諮詢",
+      "生活服務： 餐飲、零售、旅遊、健康醫療",
+      "製造生產： 民生用品、零件加工",
+      "農林漁牧： 在地農產、食農教育",
+      "其他",
     ],
   },
   {
     id: "q7",
     step: 6,
-    question: "針對「企業出題、學生解題」的模式，您目前最大的疑慮或期待是什麼？",
-    type: "textarea",
-    placeholder: "您的疑慮或期待...",
-    optional: true,
+    sectionLabel: "第二部分：品牌定位與任務需求",
+    question: "企業主要客群",
+    type: "text",
+    placeholder: "請輸入主要客群",
   },
   {
     id: "q8",
     step: 7,
-    question: "您的聯絡 Email",
-    type: "email",
-    placeholder: "name@company.com",
+    question: "企業次要客群",
+    type: "text",
+    placeholder: "請輸入次要客群",
+  },
+  {
+    id: "q9",
+    step: 8,
+    question: "您希望透過 Groundi 任務達成什麼目標？（可複選，最多 3 項）",
+    type: "checkbox",
+    options: [
+      "品牌認知度： 提升品牌或議題在高中生族群的知名度",
+      "理念深耕： 推廣組織核心價值、ESG 理念或特定專業知識",
+      "創意協作： 邀請學生解決真實問題，獲取新世代的創新解方",
+      "市場洞察： 進行田野調查、市場測試或蒐集使用者回饋",
+      "人才布局： 預先接觸具潛力的人才、推廣實習職缺或校園計畫",
+      "產品推廣： 針對特定活動或商品進行校園曝光",
+    ],
+  },
+  {
+    id: "q10",
+    step: 9,
+    question: "承上題，請進一步說明您的具體目標或期待",
+    type: "textarea",
+    placeholder: "例如：希望學生針對我們的減塑產品提出校園推廣企劃、希望蒐集 50 份高中生的使用回饋等",
+  },
+  {
+    id: "q11",
+    step: 10,
+    sectionLabel: "第三部分：學生激勵與資源",
+    question: "組織是否能提供相關資源或獎項來鼓勵學生？（可複選）",
+    type: "checkbox",
+    options: [
+      "專業回饋： 業師指導、線上評論或專業建議",
+      "實地體驗： 企業參訪、實體交流或活動門票",
+      "人才銜接： 實習機會、結業證明、推薦信",
+      "物質獎勵： 品牌產品、贈品、贊助物資或獎金",
+      "目前尚無： 需與 Groundi 團隊進一步討論方案",
+    ],
+  },
+  {
+    id: "q12",
+    step: 11,
+    sectionLabel: "第四部分：協作期待",
+    question: "收到初稿後，您偏好哪種後續溝通方式？",
+    type: "radio",
+    options: [
+      "自主調整： 我可以根據初稿自行調整內容，並發佈至 Groundi 帳號。",
+      "深度諮詢： 我希望先與 Groundi 團隊進行 20 分鐘線上對話，共同優化任務細節。",
+    ],
   },
 ];

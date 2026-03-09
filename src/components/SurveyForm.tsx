@@ -65,8 +65,8 @@ function IntroPage({ onStart }: { onStart: () => void }) {
         transition={{ delay: 0.18 }}
         className="text-4xl md:text-5xl font-bold text-[var(--color-dark)] leading-tight mb-6"
       >
-        Groundi 企業社會實踐與<br />
-        <span className="text-[var(--color-brand-yellow)]">人才協作</span>意向調查
+        Groundi 企業任務徵集｜<br />
+        <span className="text-[var(--color-brand-yellow)]">共創您的校園品牌影響力</span>
       </motion.h1>
 
       {/* Divider */}
@@ -85,13 +85,16 @@ function IntroPage({ onStart }: { onStart: () => void }) {
         className="space-y-4 mb-10"
       >
         <p className="text-lg text-[var(--color-dark)] font-semibold">
-          【前言：專業定位】
+          【問卷引言】
         </p>
         <p className="text-base text-[var(--color-mid)] leading-relaxed">
-          在數位轉型與 ESG 浪潮下，企業如何與未來的數位原住民（Digital Natives）建立深度的價值連結？
+          您希望將您的組織議題或品牌理念推廣給新世代嗎？
         </p>
         <p className="text-base text-[var(--color-mid)] leading-relaxed">
-          Groundi 是一個媒合「企業真實需求」與「學生社會實踐」的協作平台。我們希望透過這份調查，了解貴單位在品牌轉譯、田野研究或永續行動中的具體挑戰，並探索將其轉化為「學生實踐任務」的可能性。
+          Groundi 致力於打破產學疆界，協助企業將真實議題轉譯為高中生的實踐任務。這不僅是品牌理念的推廣，更是一次與未來人才的深度對話。
+        </p>
+        <p className="text-base text-[var(--color-mid)] leading-relaxed">
+          只需填寫此問卷，Groundi 團隊將為您量身打造一份兼具「品牌核心」與「自主學習精神」的任務提案。我們將與您共同優化內容，並正式發布於您的 Groundi 品牌帳號，讓影響力在校園扎根。
         </p>
       </motion.div>
 
@@ -103,7 +106,7 @@ function IntroPage({ onStart }: { onStart: () => void }) {
         className="flex flex-wrap gap-3 mb-10"
       >
         {[
-          { icon: "📋", label: "8 個問題" },
+          { icon: "📋", label: "12 個問題" },
           { icon: "⏱️", label: "約 5 分鐘" },
           { icon: "🔒", label: "資料保密" },
         ].map(({ icon, label }) => (
@@ -162,12 +165,17 @@ export default function SurveyForm() {
     defaultValues: {
       q1: "",
       q2: "",
-      q3: [],
-      q4: [],
-      q5: [],
+      q3: "",
+      q4: "",
+      q5: "",
       q6: "",
+      q6_other: "",
       q7: "",
       q8: "",
+      q9: [],
+      q10: "",
+      q11: [],
+      q12: "",
     },
   });
 
@@ -468,6 +476,29 @@ export default function SurveyForm() {
                             </label>
                           );
                         })}
+
+                        {/* 其他補充欄 */}
+                        {currentQuestion.hasOtherInput &&
+                          (watch(currentQuestion.id as keyof FormData) as string) === "其他" && (
+                          <motion.div
+                            initial={{ opacity: 0, y: -6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            className="border-b-2 border-[var(--color-brand-yellow)] focus-within:border-[var(--color-brand-yellow)] transition-colors pb-1 mt-2"
+                          >
+                            <input
+                              type="text"
+                              placeholder="請說明您的產業領域…"
+                              autoFocus
+                              className="w-full text-lg text-[var(--color-dark)] bg-transparent outline-none placeholder:text-[var(--color-light-border)] py-2"
+                              {...register("q6_other", {
+                                required: "選擇「其他」時請補充說明",
+                              })}
+                            />
+                            {errors.q6_other && (
+                              <p className="mt-1 text-sm text-red-500">{errors.q6_other.message}</p>
+                            )}
+                          </motion.div>
+                        )}
                       </div>
                     )}
 

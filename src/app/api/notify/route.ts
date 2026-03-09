@@ -28,34 +28,39 @@ export async function POST(req: NextRequest) {
   /*
    * Payload structure — one message, 5 embeds:
    *
-   *  [1] HEADER            — 名稱 / 稱呼 / Email (inline fields)
-   *  [2] 一、組織背景       — 專注領域 (Q3 checkboxes)
-   *  [3] 二、策略性痛點      — 痛點掃描 (Q4 checkboxes)
-   *  [4] 三、協作場景發想    — 偏好模式 (Q5 checkboxes)
-   *  [5] 四、合作共創意向    — Pilot 意向 / 期待疑慮 (Q6 radio + Q7 textarea)
+   *  [1] HEADER            — 組織名稱 / 連結 / 聯絡人 / Email (inline fields)
+   *  [2] 第一部分：基本資訊   — 組織性質 / 產業領域
+   *  [3] 第二部分：品牌定位... — 客群 / 目標 / 具體目標
+   *  [4] 第三部分：學生激勵... — 相關資源或獎項
+   *  [5] 第四部分：協作期待   — 偏好溝通方式
    */
   const payload = {
     embeds: [
       // ─── Embed 1: Header ───────────────────────────────────────────
       {
-        title: "📋 Groundi 企業協作意向調查 — 新回覆",
+        title: "📋 Groundi 企業任務徵集 — 新回覆",
         description:
-          "有企業完成了協作意向調查表單，以下為完整回覆內容。",
+          "有企業完成了任務徵集表單，以下為完整回覆內容。",
         color: COLOR_YELLOW,
         fields: [
           {
-            name: "👤 稱呼",
+            name: "🏢 組織 / 企業名稱",
             value: safe(data.q1 || "–"),
             inline: true,
           },
           {
-            name: "🏢 組織 / 企業名稱",
+            name: "🔗 官方網站或社群平台連結",
             value: safe(data.q2 || "–"),
             inline: true,
           },
           {
+            name: "👤 聯絡人姓名與職稱",
+            value: safe(data.q3 || "–"),
+            inline: true,
+          },
+          {
             name: "📧 聯絡 Email",
-            value: safe(data.q8 || "–"),
+            value: safe(data.q4 || "–"),
             inline: true,
           },
         ],
@@ -64,12 +69,21 @@ export async function POST(req: NextRequest) {
 
       // ─── Embed 2: Section 1 ────────────────────────────────────────
       {
-        title: "一、 組織背景與核心職能",
+        title: "第一部分：基本資訊",
         color: COLOR_SECTION,
         fields: [
           {
-            name: "❓ 您目前專注的領域",
-            value: safe(bullets(data.q3)),
+            name: "❓ 組織性質",
+            value: safe(data.q5 || "–"),
+            inline: false,
+          },
+          {
+            name: "❓ 產業領域",
+            value: safe(
+              data.q6 === "其他" && data.q6_other
+                ? `其他：${data.q6_other}`
+                : data.q6 || "–"
+            ),
             inline: false,
           },
         ],
@@ -77,12 +91,27 @@ export async function POST(req: NextRequest) {
 
       // ─── Embed 3: Section 2 ────────────────────────────────────────
       {
-        title: "二、 策略性痛點掃描",
+        title: "第二部分：品牌定位與任務需求",
         color: COLOR_SECTION,
         fields: [
           {
-            name: "❓ 最耗費您團隊心力的環節",
-            value: safe(bullets(data.q4)),
+            name: "❓ 企業主要客群",
+            value: safe(data.q7 || "–"),
+            inline: true,
+          },
+          {
+            name: "❓ 企業次要客群",
+            value: safe(data.q8 || "–"),
+            inline: true,
+          },
+          {
+            name: "❓ 希望達成什麼目標",
+            value: safe(bullets(data.q9)),
+            inline: false,
+          },
+          {
+            name: "❓ 具體目標或期待",
+            value: safe(data.q10 || "（未填寫）"),
             inline: false,
           },
         ],
@@ -90,12 +119,12 @@ export async function POST(req: NextRequest) {
 
       // ─── Embed 4: Section 3 ────────────────────────────────────────
       {
-        title: "三、 Groundi 協作場景發想",
+        title: "第三部分：學生激勵與資源",
         color: COLOR_SECTION,
         fields: [
           {
-            name: "❓ 最能產生價值的協作模式",
-            value: safe(bullets(data.q5)),
+            name: "❓ 組織是否能提供相關資源或獎項",
+            value: safe(bullets(data.q11)),
             inline: false,
           },
         ],
@@ -103,17 +132,12 @@ export async function POST(req: NextRequest) {
 
       // ─── Embed 5: Section 4 ────────────────────────────────────────
       {
-        title: "四、 合作共創意向",
+        title: "第四部分：協作期待",
         color: COLOR_SECTION,
         fields: [
           {
-            name: "❓ Pilot Program 參與意向",
-            value: safe(data.q6 || "–"),
-            inline: false,
-          },
-          {
-            name: "❓ 疑慮 / 期待（選填）",
-            value: safe(data.q7 || "（未填寫）"),
+            name: "❓ 偏好後續溝通方式",
+            value: safe(data.q12 || "–"),
             inline: false,
           },
         ],
